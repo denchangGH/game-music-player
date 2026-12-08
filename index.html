@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>經典遊戲原聲 20 首</title>
-<meta name="description" content="20 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環與隨機。">
+<meta name="description" content="20 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原）。">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,16 @@ h1{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--acc2);letter-spacin
 main{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 12px}
 h2{font-size:22px;margin:0 0 14px}
 .shelf{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+.del{border:0;border-radius:12px;background:var(--card);color:var(--dim);width:48px;font-size:18px}
+.del:hover{color:#ff9b9b;background:#3a2126}
+.del:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.gone{margin-top:22px;color:var(--dim)}.gone summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gone ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px}
+.chip:hover{border-color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a2f40;color:var(--ink);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #0008;max-width:calc(100vw - 24px);z-index:9}
+.toast[hidden]{display:none}.toast button{border:0;border-radius:8px;background:var(--acc2);color:#1b0d05;font-weight:700;min-height:40px;padding:0 14px}
 .trk{display:grid;grid-template-columns:auto 64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;width:100%;text-align:left}
 .trk:hover{border-color:var(--line)}
 .trk.cur{border-color:var(--acc);background:#2a2230}
@@ -70,13 +80,16 @@ footer a{color:var(--acc2)}
   </div>
 </section>
 <main>
-  <h2>曲目</h2>
+  <h2 id="h2">曲目</h2>
   <ul class="shelf" id="list"></ul>
+  <p class="note" id="empty" hidden>全部歌曲都刪除了，按下方「全部還原」把歌找回來。</p>
+  <details class="gone" id="gone" hidden><summary><span id="goneN"></span><button class="chip" id="restoreAll">全部還原</button></summary><ul id="goneList"></ul></details>
 </main>
 <footer>
   <p>選曲參考各大「最佳遊戲配樂」榜單與玩家票選。每首都確認過是原聲版本（不是改編），音源來自官方頻道：SQUARE ENIX MUSIC、作曲家本人頻道、Supergiant Games、Sony Soundtracks，或唱片公司授權給 YouTube 的「Topic」原聲。任天堂沒有在 YouTube 放原聲，所以瑪利歐、薩爾達等沒有收錄。</p>
   <p>封面是遊戲在 Steam 上的官方封面（部分為重製版或合輯，例如 Final Fantasy VI 像素重製版、Halo 士官長合輯）；Minecraft 沒有上 Steam，用 C418 官方影片的縮圖。</p>
 </footer>
+<div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="undo">復原</button></div>
 <script>
 {
 const S='https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/';
@@ -104,23 +117,39 @@ const T=[
 ].map(([t,g,c,y,v,a],i)=>({i,t,g,c,y,v,img:a?S+a+'/library_600x900.jpg':'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg'}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
-let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=T.map(x=>x.i);
-try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true}catch(e){}
-const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle}))}catch(e){}};
-$('list').innerHTML=T.map(x=>`<li><button class="trk" data-i="${x.i}"><span class="n">${x.i+1}</span><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.g)} 封面"><span><div class="tt">${esc(x.t)}</div><div class="tg">${esc(x.g)}</div><div class="tc">${esc(x.c)} · ${x.y}</div></span></button></li>`).join('');
+let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),lastDel=null,toastTimer=0;
+try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true;if(Array.isArray(s.del))del=new Set(s.del.filter(v=>T.some(x=>x.v===v)))}catch(e){}
+const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle,del:[...del]}))}catch(e){}};
+const live=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i);
+function render(){const L=live();
+$('list').innerHTML=L.map(i=>{const x=T[i];return `<li class="row"><button class="trk" data-i="${x.i}"><span class="n">${x.i+1}</span><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.g)} 封面"><span><div class="tt">${esc(x.t)}</div><div class="tg">${esc(x.g)}</div><div class="tc">${esc(x.c)} · ${x.y}</div></span></button><button class="del" data-d="${x.i}" aria-label="刪除 ${esc(x.t)}" title="從清單刪除">✕</button></li>`}).join('');
+$('h2').textContent='曲目（'+L.length+' 首）';$('empty').hidden=L.length>0;
+const G=T.filter(x=>del.has(x.v));$('gone').hidden=!G.length;$('goneN').textContent='已刪除 '+G.length+' 首（點這裡看，可個別還原）';
+$('goneList').innerHTML=G.map(x=>`<li><button class="chip" data-r="${x.i}">↩ ${esc(x.t)} · ${esc(x.g)}</button></li>`).join('');
+if(shuffle)reshuffle();show()}
+function toast(t){$('toastT').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
+function remove(i){const x=T[i];del.add(x.v);lastDel=i;const wasCur=i===cur;
+ if(wasCur){const L=live();if(!L.length){if(ready)player.stopVideo()}else{const n=L.find(k=>k>i);const nx=n===undefined?L[0]:n;if(playing)play(nx);else{cur=nx}}}
+ save();render();toast('已刪除「'+x.t+'」')}
+function restore(i){del.delete(T[i].v);save();render()}
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function show(){const x=T[cur];$('cover').src=x.img;$('cover').alt=x.g+' 封面';$('blur').style.backgroundImage=`url("${x.img}")`;$('title').textContent=x.t;$('game').textContent=x.g;$('meta').textContent=x.c+' · '+x.y+' · 第 '+(cur+1)+' / 20 首';document.title=x.t+' — 經典遊戲原聲';
+function show(){const x=T[cur];$('cover').src=x.img;$('cover').alt=x.g+' 封面';$('blur').style.backgroundImage=`url("${x.img}")`;$('title').textContent=x.t;$('game').textContent=x.g;const L=live(),p=L.indexOf(cur);$('meta').textContent=x.c+' · '+x.y+(p>=0?' · 第 '+(p+1)+' / '+L.length+' 首':'');document.title=x.t+' — 經典遊戲原聲';
 document.querySelectorAll('.trk').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));
 $('loop').textContent=mode==='one'?'🔂 單曲循環':mode==='all'?'🔁 全部循環':'➡ 播完停止';$('loop').classList.toggle('on',mode!=='off');$('shuf').classList.toggle('on',shuffle);
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.c,album:x.g,artwork:[{src:x.img,sizes:'600x900',type:'image/jpeg'}]})}catch(e){}}}
 function play(i){cur=i;show();save();if(ready){player.loadVideoById(T[cur].v)}}
-function step(d,auto){
- if(shuffle){const p=order.indexOf(cur);let n=p+d;if(n>=order.length||n<0){if(auto&&mode==='off')return;reshuffle();n=0}play(order[n]);return}
- let n=cur+d;if(n>=T.length){if(auto&&mode==='off'){return}n=0}if(n<0)n=T.length-1;play(n)}
-function reshuffle(){order=T.map(x=>x.i);for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}const p=order.indexOf(cur);[order[0],order[p]]=[order[p],order[0]]}
-if(shuffle)reshuffle();
-$('list').addEventListener('click',e=>{const b=e.target.closest('.trk');if(b)play(+b.dataset.i)});
-$('play').addEventListener('click',()=>{if(!ready)return;if(playing)player.pauseVideo();else{const st=player.getPlayerState();if(st===-1||st===5||!player.getVideoData||player.getVideoData().video_id!==T[cur].v)player.loadVideoById(T[cur].v);else player.playVideo()}});
+function step(d,auto){const L=shuffle?order.filter(i=>!del.has(T[i].v)):live();if(!L.length)return;
+ let p=L.indexOf(cur);if(p<0){const n=L.find(k=>k>cur);p=(n===undefined?0:L.indexOf(n))-(d>0?1:0)}
+ let n=p+d;if(n>=L.length||n<0){if(auto&&mode==='off')return;if(shuffle&&n>=L.length){reshuffle();play(order.filter(i=>!del.has(T[i].v))[0]);return}n=(n+L.length)%L.length}
+ play(L[n])}
+function reshuffle(){order=live();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}const p=order.indexOf(cur);if(p>0)[order[0],order[p]]=[order[p],order[0]]}
+if(del.has(T[cur].v)){const L=live();if(L.length)cur=L[0]}
+render();
+$('list').addEventListener('click',e=>{const d=e.target.closest('.del');if(d){remove(+d.dataset.d);return}const b=e.target.closest('.trk');if(b)play(+b.dataset.i)});
+$('goneList').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)restore(+b.dataset.r)});
+$('restoreAll').addEventListener('click',e=>{e.preventDefault();del.clear();save();render()});
+$('undo').addEventListener('click',()=>{if(lastDel!==null){restore(lastDel);lastDel=null}$('toast').hidden=true});
+$('play').addEventListener('click',()=>{if(!ready||!live().length)return;if(playing)player.pauseVideo();else{const st=player.getPlayerState();if(st===-1||st===5||!player.getVideoData||player.getVideoData().video_id!==T[cur].v)player.loadVideoById(T[cur].v);else player.playVideo()}});
 $('prev').addEventListener('click',()=>{if(ready&&player.getCurrentTime()>5){player.seekTo(0,true)}else step(-1)});
 $('next').addEventListener('click',()=>step(1));
 $('loop').addEventListener('click',()=>{mode=mode==='all'?'one':mode==='one'?'off':'all';show();save()});
@@ -130,7 +159,6 @@ $('bar').addEventListener('pointerdown',seek);
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();$('play').click()}if(e.key==='ArrowRight'&&e.shiftKey)step(1);if(e.key==='ArrowLeft'&&e.shiftKey)step(-1)});
 if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}catch(e){}}
 setInterval(()=>{if(!ready||!player.getDuration)return;const d=player.getDuration()||0,t=player.getCurrentTime()||0;$('fill').style.width=(d?t/d*100:0)+'%';$('cur').textContent=fmt(t);$('dur').textContent=fmt(d)},500);
-show();
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:T[cur].v,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
  onReady:()=>{ready=true},
  onStateChange:e=>{playing=e.data===1;$('play').textContent=playing?'⏸':'▶';$('play').setAttribute('aria-label',playing?'暫停':'播放');
