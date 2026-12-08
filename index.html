@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>經典遊戲原聲 20 首</title>
-<meta name="description" content="20 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原）。">
+<title>經典遊戲原聲 50 首</title>
+<meta name="description" content="50 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原）。">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ footer a{color:var(--acc2)}
   <div class="in">
     <img class="cover" id="cover" alt="">
     <div>
-      <h1>經典遊戲原聲 20 首 · 官方音源</h1>
+      <h1>經典遊戲原聲 50 首 · 官方音源</h1>
       <div class="now" id="title">按播放開始</div>
       <p class="game" id="game"></p>
       <p class="meta" id="meta"></p>
@@ -86,8 +86,8 @@ footer a{color:var(--acc2)}
   <details class="gone" id="gone" hidden><summary><span id="goneN"></span><button class="chip" id="restoreAll">全部還原</button></summary><ul id="goneList"></ul></details>
 </main>
 <footer>
-  <p>選曲參考各大「最佳遊戲配樂」榜單與玩家票選。每首都確認過是原聲版本（不是改編），音源來自官方頻道：SQUARE ENIX MUSIC、作曲家本人頻道、Supergiant Games、Sony Soundtracks，或唱片公司授權給 YouTube 的「Topic」原聲。任天堂沒有在 YouTube 放原聲，所以瑪利歐、薩爾達等沒有收錄。</p>
-  <p>封面是遊戲在 Steam 上的官方封面（部分為重製版或合輯，例如 Final Fantasy VI 像素重製版、Halo 士官長合輯）；Minecraft 沒有上 Steam，用 C418 官方影片的縮圖。</p>
+  <p>選曲參考各大「最佳遊戲配樂」榜單與玩家票選。每首都確認過是原聲版本（不是改編），音源來自官方頻道：SQUARE ENIX MUSIC、作曲家本人頻道、Supergiant Games、Sony Soundtracks、Ubisoft Music、Capcom，或唱片公司授權給 YouTube 的「Topic」原聲。任天堂沒有在 YouTube 放原聲，所以瑪利歐、薩爾達等沒有收錄。</p>
+  <p>封面是遊戲在 Steam 上的官方封面（部分為重製版或合輯，例如 Final Fantasy VI 像素重製版、Halo 士官長合輯）；Minecraft、Bloodborne、Diablo、Xenogears 沒有在 Steam 上架，改用官方影片的縮圖。</p>
 </footer>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="undo">復原</button></div>
 <script>
@@ -113,16 +113,58 @@ const T=[
 ["Light of Nibel","Ori and the Blind Forest 聖靈之光","Gareth Coker",2015,"t6vWDz5NzOY",387290],
 ["Still Alive","Portal 傳送門","Jonathan Coulton",2007,"9-Ym57N5dN4",400],
 ["The Wolven Storm 狼之風暴","The Witcher 3 巫師3：狂獵","Marcin Przybyłowicz",2015,"3ukCLUdzbUs",292030],
-["Elden Ring 主題曲","Elden Ring 艾爾登法環","齋藤司",2022,"KBP1zYwBzOE",1245620]
+["Elden Ring 主題曲","Elden Ring 艾爾登法環","齋藤司",2022,"KBP1zYwBzOE",1245620],
+["Aerith's Theme 愛麗絲的主題","Final Fantasy VII 太空戰士7","植松伸夫",1997,"n0H6kTppjP8",39140],
+["Liberi Fatali","Final Fantasy VIII 太空戰士8","植松伸夫",1999,"-5qt0NK5b9A",1026680],
+["Theme of Love 愛的主題","Final Fantasy IV 太空戰士4","植松伸夫",1991,"bLkS2vvcCw8",1173800],
+["Scars of Time 時之傷痕","Chrono Cross 超時空之輪","光田康典",1999,"40BZyMdDG4s",1133760],
+["City Ruins - Rays of Light","NieR:Automata 尼爾：自動人形","岡部啟一",2017,"LC5HsZt4oNc",524220],
+["Somnus","Final Fantasy XV 太空戰士15","下村陽子",2016,"juVZ0TN_2EA",637650],
+["Octopath Traveler 主題曲","Octopath Traveler 歧路旅人","西木康智",2018,"sR1OHW_IReI",921570],
+["Green Hill Zone","Sonic the Hedgehog 音速小子","中村正人",1991,"Huck1L3Bf8k",1794960],
+["Theme of Laura","Silent Hill 2 沉默之丘2","山岡晃",2001,"td3P1-cfZ4E",2124490],
+["Snake Eater","Metal Gear Solid 3 潛龍諜影3","日比野則彥（演唱 Cynthia Harrell）",2004,"m2OR_JaXDaM",2131650],
+["Katamari on the Rocks 塊魂主題曲","Katamari Damacy 塊魂","三宅優",2004,"6FLgM-TOlfI",848350],
+["Devil Trigger","Devil May Cry 5 惡魔獵人5","Casey Edwards",2019,"eICijnr1k_I",601150],
+["Your Affection","Persona 4 女神異聞錄4","目黑將司",2008,"YfP1gGsfIjk",1113000],
+["Life Will Change","Persona 5 女神異聞錄5","目黑將司",2016,"2AWc3DRmj1U",1687950],
+["Soul of Cinder 薪王化身","Dark Souls III 黑暗靈魂3","北村友香",2016,"x0euNw-4YOo",374320],
+["Bloodborne","Bloodborne 血源詛咒","Ryan Amon",2015,"oGiEST4kERk",0],
+["Ezio's Family","Assassin's Creed II 刺客教條2","Jesper Kyd",2009,"FSVHx23ByhM",33230],
+["The Last of Us","The Last of Us 最後生還者","Gustavo Santaolalla",2013,"Pt1pOY3_W64",1888930],
+["God of War","God of War 戰神（2018）","Bear McCreary",2018,"jpyVfd8TyoI",1593500],
+["That's the Way It Is","Red Dead Redemption 2 碧血狂殺2","Daniel Lanois",2018,"HjYLY3BGDY4",1174180],
+["Vigil","Mass Effect 質量效應","Jack Wall",2007,"Ea1eWarxdxQ",1328670],
+["Build That Wall","Bastion 堡壘","Darren Korb",2011,"o3SZee4YZX8",107100],
+["We All Become","Transistor 電晶體","Darren Korb",2014,"f9O2Rjn1azc",237930],
+["Spring (It's a Big World Outside)","Stardew Valley 星露谷物語","ConcernedApe",2016,"d1r5JmoqI2M",413150],
+["Floral Fury","Cuphead 茶杯頭","Kristofer Maddigan",2017,"2clUY-OsCpY",268910],
+["Travelers","Outer Wilds 星際拓荒","Andrew Prahlow",2019,"z34enKCqRGk",753640],
+["Hopes and Dreams","Undertale","Toby Fox",2015,"wbO3p7_Mf30",391540],
+["Field of Hopes and Dreams","Deltarune","Toby Fox",2018,"9oDZ2vN9XF0",1671210],
+["光 Hikari","Kingdom Hearts 王國之心","宇多田光",2002,"AlMdDpUWFFI",2552430],
+["Tristram","Diablo 暗黑破壞神","Matt Uelmen",1996,"18_hi9kugDs",0],
+["Reach for the Summit","Celeste 蔚藍","Lena Raine",2018,"iDVM9KED46Q",504230],
+["Wet Hands","Minecraft 當個創世神","C418",2011,"sgrs4l9BqD8",0],
+["Secunda","The Elder Scrolls V: Skyrim 上古卷軸5","Jeremy Soule",2011,"VPgZFgOvJDE",489830],
+["F.F.VII 主題曲","Final Fantasy VII 太空戰士7","植松伸夫",1997,"6uq5AbZXnaQ",39140],
+["Suteki da ne 美妙之事（HD 重製版）","Final Fantasy X 太空戰士10","植松伸夫",2001,"zXpm8DPYuTc",359870],
+["Small Two of Pieces","Xenogears 異域神兵","光田康典",1998,"W59lppC_kXY",0],
+["Good Riddance","Hades 黑帝斯","Darren Korb",2020,"Yco-B4BSaj4",1145360],
+["An End, Once and For All","Mass Effect 3 質量效應3","Clint Mansell",2012,"I0hEK9eIbeY",1328670],
+["Song of the Ancients 古老之歌","NieR Replicant 尼爾：人工生命","岡部啟一",2010,"5FaEtvA_11A",1113560],
+["The Way of the Ghost 戰鬼之道","Ghost of Tsushima 對馬戰鬼","Ilan Eshkeri、梅林茂",2020,"uoqWH32i1wg",2215430]
 ].map(([t,g,c,y,v,a],i)=>({i,t,g,c,y,v,img:a?S+a+'/library_600x900.jpg':'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg'}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),lastDel=null,toastTimer=0;
 try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true;if(Array.isArray(s.del))del=new Set(s.del.filter(v=>T.some(x=>x.v===v)))}catch(e){}
 const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle,del:[...del]}))}catch(e){}};
-const live=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i);
+const MAX=50;
+// 清單顯示前 50 首沒被刪除的歌；刪掉的歌由後面的候補補上
+const live=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i).slice(0,MAX);
 function render(){const L=live();
-$('list').innerHTML=L.map(i=>{const x=T[i];return `<li class="row"><button class="trk" data-i="${x.i}"><span class="n">${x.i+1}</span><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.g)} 封面"><span><div class="tt">${esc(x.t)}</div><div class="tg">${esc(x.g)}</div><div class="tc">${esc(x.c)} · ${x.y}</div></span></button><button class="del" data-d="${x.i}" aria-label="刪除 ${esc(x.t)}" title="從清單刪除">✕</button></li>`}).join('');
+$('list').innerHTML=L.map((i,k)=>{const x=T[i];return `<li class="row"><button class="trk" data-i="${x.i}"><span class="n">${k+1}</span><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.g)} 封面"><span><div class="tt">${esc(x.t)}</div><div class="tg">${esc(x.g)}</div><div class="tc">${esc(x.c)} · ${x.y}</div></span></button><button class="del" data-d="${x.i}" aria-label="刪除 ${esc(x.t)}" title="從清單刪除">✕</button></li>`}).join('');
 $('h2').textContent='曲目（'+L.length+' 首）';$('empty').hidden=L.length>0;
 const G=T.filter(x=>del.has(x.v));$('gone').hidden=!G.length;$('goneN').textContent='已刪除 '+G.length+' 首（點這裡看，可個別還原）';
 $('goneList').innerHTML=G.map(x=>`<li><button class="chip" data-r="${x.i}">↩ ${esc(x.t)} · ${esc(x.g)}</button></li>`).join('');
@@ -143,7 +185,7 @@ function step(d,auto){const L=shuffle?order.filter(i=>!del.has(T[i].v)):live();i
  let n=p+d;if(n>=L.length||n<0){if(auto&&mode==='off')return;if(shuffle&&n>=L.length){reshuffle();play(order.filter(i=>!del.has(T[i].v))[0]);return}n=(n+L.length)%L.length}
  play(L[n])}
 function reshuffle(){order=live();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}const p=order.indexOf(cur);if(p>0)[order[0],order[p]]=[order[p],order[0]]}
-if(del.has(T[cur].v)){const L=live();if(L.length)cur=L[0]}
+if(!live().includes(cur)){const L=live();if(L.length)cur=L[0]}
 render();
 $('list').addEventListener('click',e=>{const d=e.target.closest('.del');if(d){remove(+d.dataset.d);return}const b=e.target.closest('.trk');if(b)play(+b.dataset.i)});
 $('goneList').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)restore(+b.dataset.r)});
