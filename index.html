@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>經典遊戲原聲 50 首</title>
-<meta name="description" content="50 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原）。">
+<title>經典遊戲原聲 100 首</title>
+<meta name="description" content="100 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原）。">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -66,7 +66,7 @@ footer a{color:var(--acc2)}
   <div class="in">
     <img class="cover" id="cover" alt="">
     <div>
-      <h1>經典遊戲原聲 50 首 · 官方音源</h1>
+      <h1>經典遊戲原聲 100 首 · 官方音源</h1>
       <div class="now" id="title">按播放開始</div>
       <p class="game" id="game"></p>
       <p class="meta" id="meta"></p>
@@ -91,8 +91,8 @@ footer a{color:var(--acc2)}
   <details class="gone" id="gone" hidden><summary><span id="goneN"></span><button class="chip" id="restoreAll">全部還原</button></summary><ul id="goneList"></ul></details>
 </main>
 <footer>
-  <p>選曲參考各大「最佳遊戲配樂」榜單與玩家票選。每首都確認過是原聲版本（不是改編），音源來自官方頻道：SQUARE ENIX MUSIC、作曲家本人頻道、Supergiant Games、Sony Soundtracks、Ubisoft Music、Capcom，或唱片公司授權給 YouTube 的「Topic」原聲。任天堂沒有在 YouTube 放原聲，所以瑪利歐、薩爾達等沒有收錄。</p>
-  <p>封面是遊戲在 Steam 上的官方封面（部分為重製版或合輯，例如 Final Fantasy VI 像素重製版、Halo 士官長合輯）；Minecraft、Bloodborne、Diablo、Xenogears 沒有在 Steam 上架，改用官方影片的縮圖。</p>
+  <p>選曲參考各大「最佳遊戲配樂」榜單與玩家票選。每首都確認過是原聲版本（不是改編），音源來自官方頻道：SQUARE ENIX MUSIC、作曲家本人頻道、Supergiant Games、Sony Soundtracks、Ubisoft Music、Capcom、Blizzard、Falcom，或唱片公司授權給 YouTube 的「Topic」原聲。任天堂沒有在 YouTube 放原聲，所以瑪利歐、薩爾達等沒有收錄。</p>
+  <p>封面是遊戲在 Steam 上的官方封面（部分為重製版或合輯，例如 Final Fantasy VI 像素重製版、Halo 士官長合輯）；Minecraft、Bloodborne、Diablo、StarCraft、魔獸世界、原神等沒有在 Steam 上架的遊戲，改用官方影片的縮圖。</p>
 </footer>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="undo">復原</button></div>
 <script>
@@ -158,15 +158,65 @@ const T=[
 ["Good Riddance","Hades 黑帝斯","Darren Korb",2020,"Yco-B4BSaj4",1145360],
 ["An End, Once and For All","Mass Effect 3 質量效應3","Clint Mansell",2012,"I0hEK9eIbeY",1328670],
 ["Song of the Ancients 古老之歌","NieR Replicant 尼爾：人工生命","岡部啟一",2010,"5FaEtvA_11A",1113560],
-["The Way of the Ghost 戰鬼之道","Ghost of Tsushima 對馬戰鬼","Ilan Eshkeri、梅林茂",2020,"uoqWH32i1wg",2215430]
+["The Way of the Ghost 戰鬼之道","Ghost of Tsushima 對馬戰鬼","Ilan Eshkeri、梅林茂",2020,"uoqWH32i1wg",2215430],
+["Those Who Fight 戰鬥者們","Final Fantasy VII 太空戰士7","植松伸夫",1997,"nyVBrqCyrPE",39140],
+["Dancing Mad 妖星亂舞","Final Fantasy VI 太空戰士6","植松伸夫",1994,"sJ0HeCZYAhI",1173820],
+["You're Not Alone","Final Fantasy IX 太空戰士9","植松伸夫",2000,"5Gw5NClKztU",377840],
+["To Far Away Times 遙遠時空的彼方","Chrono Trigger 超時空之鑰","光田康典",1995,"n_gvV1vN5jI",613830],
+["Answers","Final Fantasy XIV 太空戰士14","植松伸夫",2013,"98XSpU9fhkE",39210],
+["Find the Flame","Final Fantasy XVI 太空戰士16","祖堅正慶",2023,"8RPnAc71fTU",2515020],
+["No Promises to Keep","Final Fantasy VII Rebirth 太空戰士7 重生","植松伸夫（演唱 Loren Allred）",2024,"QskW_S15TfI",2909400],
+["Kainé / Salvation 凱寧／救贖","NieR Replicant 尼爾：人工生命","岡部啟一",2010,"5TLA0zhyG4A",1113560],
+["Megalith -Agnus Dei-","Ace Combat 04 空戰奇兵04","小林啟樹",2001,"nuuWpk3HW1Q",0],
+["Firelink Shrine 傳火祭祀場","Dark Souls 黑暗靈魂","櫻庭統",2011,"Gjht7acg9d4",570940],
+["Malenia, Blade of Miquella 瑪蓮妮亞","Elden Ring 艾爾登法環","北村友香",2022,"W3SWV8tvu18",1245620],
+["The Final Battle","Elden Ring 艾爾登法環","齋藤司",2022,"R3R-hzDPi1A",1245620],
+["Mass Destruction","Persona 3 女神異聞錄3","目黑將司",2006,"S0GgBcNKK5g",2161700],
+["Beneath the Mask -rain-","Persona 5 女神異聞錄5","目黑將司",2016,"U2Qd9TRY1Ro",1687950],
+["Silver Will 銀之意志","Trails in the Sky 空之軌跡","Falcom Sound Team jdk",2004,"K-4COKUjhsk",251150],
+["Sunshine Coastline","Ys VIII 伊蘇8","Falcom Sound Team jdk",2016,"QxVvGYuOiJc",579180],
+["The Opened Way 開啟的道路","Shadow of the Colossus 汪達與巨像","大谷幸",2005,"cS1yK05dty0",0],
+["BB's Theme","Death Stranding 死亡擱淺","Ludvig Forssell",2019,"Ghk1RFr51xo",1850570],
+["Jin Sakai 境井仁","Ghost of Tsushima 對馬戰鬼","Ilan Eshkeri",2020,"ueRpihDmk8c",2215430],
+["Spider-Man","Marvel's Spider-Man 漫威蜘蛛人","John Paesano",2018,"B_jPNlVeZNQ",1817070],
+["Nate's Theme","Uncharted 秘境探險","Greg Edmonson",2007,"UZbF6D1yakQ",1659420],
+["Moon Over the Castle（GT7 完整版）","Gran Turismo 跑車浪漫旅","安藤正容",1997,"DiX1nLHM1Ts",0],
+["Halo Theme Mjolnir Mix","Halo 2 最後一戰2","Martin O'Donnell、Michael Salvatori",2004,"bwikj_lQLT0",976730],
+["Overture","Halo: Reach 最後一戰：瑞曲之戰","Martin O'Donnell、Michael Salvatori",2010,"kjmu5bj5yBA",976730],
+["Reign of the Septims","The Elder Scrolls IV: Oblivion 上古卷軸4","Jeremy Soule",2006,"y-jNCOn4-SA",22330],
+["Nerevar Rising","The Elder Scrolls III: Morrowind 上古卷軸3","Jeremy Soule",2002,"0lfCUSB4p6g",22320],
+["Far Horizons","The Elder Scrolls V: Skyrim 上古卷軸5","Jeremy Soule",2011,"ZarbRbkV4ak",489830],
+["Main Title 主題曲","Fallout 3 異塵餘生3","Inon Zur",2008,"zaCdY1mfctw",22370],
+["Geralt of Rivia 利維亞的傑洛特","The Witcher 3 巫師3：狂獵","Marcin Przybyłowicz",2015,"H1XRvZGJAMk",292030],
+["Never Fade Away","Cyberpunk 2077 電馭叛客2077","SAMURAI（P.T. Adamczyk）",2020,"6IdMp-H9vhA",1091500],
+["I Want to Live","Baldur's Gate 3 柏德之門3","Borislav Slavov",2023,"-5oVZjtm4YY",1086940],
+["Legends of Azeroth","World of Warcraft 魔獸世界","Jason Hayes",2004,"bXQLPZ8nHfI",0],
+["Terran One","StarCraft 星海爭霸","Glenn Stafford",1998,"qtg7rd9yUWI",0],
+["Wilderness","Diablo II 暗黑破壞神2","Matt Uelmen",2000,"P9lPxsA62Us",0],
+["Luma Pools","Ori and the Will of the Wisps 聖靈之光2","Gareth Coker",2020,"ITctb2o12Io",1057090],
+["Out of Tartarus","Hades 黑帝斯","Darren Korb",2020,"SqFaCDvHxU4",1145360],
+["BIG SHOT","Deltarune","Toby Fox",2021,"V31PVkwzpEY",1671210],
+["Undertale","Undertale","Toby Fox",2015,"1HIKNbnV8nw",391540],
+["Confronting Myself","Celeste 蔚藍","Lena Raine",2018,"b_oEDGONSc4",504230],
+["Adventure","Fez","Disasterpeace",2012,"YiJtgrUQfoY",224760],
+["Vignette: Panacea","Hyper Light Drifter 光明旅者","Disasterpeace",2016,"SKti_qNsow4",257850],
+["Gris, Pt. 1","Gris","Berlinist",2018,"kqZNj-kUq1k",683320],
+["Katana Zero","Katana Zero 武士零","LudoWic",2019,"CfSwxETYAd8",460950],
+["MilkyWay (Explore)","FTL: Faster Than Light 超越光速","Ben Prunty",2012,"lwJ8L0QL_qY",212680],
+["Dream Aria","Genshin Impact 原神","陳致逸",2020,"CDHTiOJu0xU",0],
+["Sogno di Volare","Civilization VI 文明帝國6","Christopher Tin",2016,"WQYN2P3E06s",289070],
+["Passion","Kingdom Hearts II 王國之心 II","宇多田光",2005,"kT-YtuzNqIY",2552430],
+["Octopath Traveler II 主題曲","Octopath Traveler II 歧路旅人2","西木康智",2023,"IKrcuZnO934",1971650],
+["Subwoofer Lullaby","Minecraft 當個創世神","C418",2011,"o3_InDEtpLA",0],
+["The Crossroads","Hades II 黑帝斯2","Darren Korb",2025,"f5-XklYU0Xw",1145350]
 ].map(([t,g,c,y,v,a],i)=>({i,t,g,c,y,v,img:a?S+a+'/library_600x900.jpg':'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg'}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),lastDel=null,toastTimer=0;
 try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true;if(Array.isArray(s.del))del=new Set(s.del.filter(v=>T.some(x=>x.v===v)))}catch(e){}
 const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle,del:[...del]}))}catch(e){}};
-const MAX=50;
-// 清單顯示前 50 首沒被刪除的歌；刪掉的歌由後面的候補補上
+const MAX=100;
+// 清單顯示前 100 首沒被刪除的歌；刪掉的歌由後面的候補補上
 const live=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i).slice(0,MAX);
 function render(){const L=live();
 $('list').innerHTML=L.map((i,k)=>{const x=T[i];return `<li class="row"><button class="trk" data-i="${x.i}"><span class="n">${k+1}</span><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.g)} 封面"><span><div class="tt">${esc(x.t)}</div><div class="tg">${esc(x.g)}</div><div class="tc">${esc(x.c)} · ${x.y}</div></span></button><button class="del" data-d="${x.i}" aria-label="刪除 ${esc(x.t)}" title="從清單刪除">✕</button></li>`}).join('');
