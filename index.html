@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>經典遊戲原聲 100 首</title>
-<meta name="description" content="100 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原）。">
+<title>經典遊戲原聲 150 首</title>
+<meta name="description" content="150 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原），或把喜歡的歌加入最愛只聽最愛。">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,7 +39,13 @@ h1{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--acc2);letter-spacin
 main{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 12px}
 h2{font-size:22px;margin:0 0 14px}
 .shelf{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:stretch}
+.fav{border:0;border-radius:12px;background:var(--card);color:var(--dim);width:48px;font-size:20px}
+.fav:hover{color:#ff8fa8}.fav.on{color:#ff5c7c}
+.fav:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px}.lh h2{margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.chip.on{background:var(--acc2);color:#1b0d05;border-color:var(--acc2);font-weight:700}
+.b.heart.on{background:#ff5c7c;color:#fff}
 .del{border:0;border-radius:12px;background:var(--card);color:var(--dim);width:48px;font-size:18px}
 .del:hover{color:#ff9b9b;background:#3a2126}
 .del:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -66,7 +72,7 @@ footer a{color:var(--acc2)}
   <div class="in">
     <img class="cover" id="cover" alt="">
     <div>
-      <h1>經典遊戲原聲 100 首 · 官方音源</h1>
+      <h1>經典遊戲原聲 150 首 · 官方音源</h1>
       <div class="now" id="title">按播放開始</div>
       <p class="game" id="game"></p>
       <p class="meta" id="meta"></p>
@@ -77,7 +83,7 @@ footer a{color:var(--acc2)}
         <button class="b big" id="play" aria-label="播放">▶</button>
         <button class="b" id="next" aria-label="下一首">⏭</button>
         <button class="b on" id="loop" aria-label="循環模式">🔁 全部循環</button>
-        <button class="b" id="shuf" aria-label="隨機播放">🔀 隨機</button>
+        <button class="b heart" id="favNow" aria-label="加入最愛" aria-pressed="false">♡ 最愛</button><button class="b" id="shuf" aria-label="隨機播放">🔀 隨機</button>
       </div>
       <div class="vid"><div id="yt"></div></div>
       <p class="note" id="msg">音源是官方或版權方在 YouTube 上的影片；手機鎖螢幕後 YouTube 會暫停播放。</p>
@@ -85,14 +91,14 @@ footer a{color:var(--acc2)}
   </div>
 </section>
 <main>
-  <h2 id="h2">曲目</h2>
+  <div class="lh"><h2 id="h2">曲目</h2><div class="tabs" role="group" aria-label="清單"><button class="chip on" id="tabAll" aria-pressed="true">全部</button><button class="chip" id="tabFav" aria-pressed="false">♥ 最愛</button></div></div>
   <ul class="shelf" id="list"></ul>
   <p class="note" id="empty" hidden>全部歌曲都刪除了，按下方「全部還原」把歌找回來。</p>
   <details class="gone" id="gone" hidden><summary><span id="goneN"></span><button class="chip" id="restoreAll">全部還原</button></summary><ul id="goneList"></ul></details>
 </main>
 <footer>
-  <p>選曲參考各大「最佳遊戲配樂」榜單與玩家票選。每首都確認過是原聲版本（不是改編），音源來自官方頻道：SQUARE ENIX MUSIC、作曲家本人頻道、Supergiant Games、Sony Soundtracks、Ubisoft Music、Capcom、Blizzard、Falcom，或唱片公司授權給 YouTube 的「Topic」原聲。任天堂沒有在 YouTube 放原聲，所以瑪利歐、薩爾達等沒有收錄。</p>
-  <p>封面是遊戲在 Steam 上的官方封面（部分為重製版或合輯，例如 Final Fantasy VI 像素重製版、Halo 士官長合輯）；Minecraft、Bloodborne、Diablo、StarCraft、魔獸世界、原神等沒有在 Steam 上架的遊戲，改用官方影片的縮圖。</p>
+  <p>選曲參考各大「最佳遊戲配樂」榜單與玩家票選。每首都確認過是原聲版本（不是改編），音源來自官方頻道：SQUARE ENIX MUSIC、作曲家本人頻道、Supergiant Games、Sony Soundtracks、Ubisoft Music、Capcom、Blizzard、Falcom、SEGA、Bandai Namco，或唱片公司授權給 YouTube 的「Topic」原聲。任天堂沒有在 YouTube 放原聲，所以瑪利歐、薩爾達等沒有收錄。</p>
+  <p>封面是遊戲在 Steam 上的官方封面（部分為重製版或合輯，例如 Final Fantasy VI 像素重製版、Halo 士官長合輯）；Minecraft、Bloodborne、Diablo、StarCraft、魔獸世界、原神、伊蘇、Live A Live 等沒有在 Steam 上架的遊戲，改用官方影片的縮圖。</p>
 </footer>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="undo">復原</button></div>
 <script>
@@ -208,41 +214,99 @@ const T=[
 ["Passion","Kingdom Hearts II 王國之心 II","宇多田光",2005,"kT-YtuzNqIY",2552430],
 ["Octopath Traveler II 主題曲","Octopath Traveler II 歧路旅人2","西木康智",2023,"IKrcuZnO934",1971650],
 ["Subwoofer Lullaby","Minecraft 當個創世神","C418",2011,"o3_InDEtpLA",0],
-["The Crossroads","Hades II 黑帝斯2","Darren Korb",2025,"f5-XklYU0Xw",1145350]
+["The Crossroads","Hades II 黑帝斯2","Darren Korb",2025,"f5-XklYU0Xw",1145350],
+["Clash on the Big Bridge 大橋上的死鬥","Final Fantasy V 太空戰士5","植松伸夫",1992,"1a8OirsKVbc",1173810],
+["The Prelude 序曲","Final Fantasy VII 太空戰士7","植松伸夫",1997,"FabUYfFBs3s",39140],
+["Otherworld","Final Fantasy X 太空戰士10","植松伸夫",2001,"KO6fvJrsTsE",359870],
+["real Emotion","Final Fantasy X-2 太空戰士10-2","倖田來未",2003,"joxfo8CX7eY",359870],
+["Kiss Me Good-Bye","Final Fantasy XII 太空戰士12","Angela Aki（植松伸夫 作曲）",2006,"tDYEYZL8IjE",595520],
+["Radical Dreamers 偷不走的寶石","Chrono Cross 超時空之輪","光田康典",1999,"w3a_iTwQIi4",1133760],
+["MEGALOMANIA","Live A Live","下村陽子",1994,"gmh4Qs20DZA",0],
+["Amusement Park 遊樂園","NieR:Automata 尼爾：自動人形","帆足圭吾",2017,"aCmtbciKbHI",524220],
+["Grandma -Destruction-","NieR:Automata 尼爾：自動人形","高橋邦幸、岡部啟一",2017,"ca1lRiswzbA",524220],
+["Reach Out to the Truth","Persona 4 女神異聞錄4","目黑將司",2008,"A9zlXUSuUeo",1113000],
+["Wake Up, Get Up, Get Out There","Persona 5 女神異聞錄5","目黑將司",2016,"azNG-AU0eGg",1687950],
+["FEENA","Ys I & II 伊蘇1・2","Falcom Sound Team jdk",1987,"1T5BAL0-l2Y",0],
+["Live & Learn","Sonic Adventure 2 音速小子大冒險2","Crush 40",2001,"sefGW__p6WE",213610],
+["Sonic Boom","Sonic CD 音速小子CD","Spencer Nilsen",1993,"XsHxo9RfwjA",1794960],
+["Humming the Bassline","Jet Set Radio 街頭塗鴉","長沼英樹",2000,"IJYK5tkgtvk",205950],
+["Lonely Rolling Star","Katamari Damacy 塊魂","三宅優",2004,"pI5-LvbE4AE",848350],
+["The Unsung War","Ace Combat 5 空戰奇兵5","Kazutoki Kono",2004,"hQFI3rWfuEI",0],
+["Daredevil","Ace Combat 7 空戰奇兵7","小林啟樹",2019,"qpxq4XiUusY",502500],
+["Majula 馬菊拉","Dark Souls II 黑暗靈魂2","櫻庭統",2014,"BeJ-Kscdp4w",335300],
+["Godrick the Grafted 接肢葛瑞克","Elden Ring 艾爾登法環","Shoi Miyazawa",2022,"Lr8EPMRN0rg",1245620],
+["The First Hunter 最初的獵人","Bloodborne 血源詛咒","齋藤司",2015,"fYeatUew9yk",0],
+["Lady Maria of the Astral Clocktower","Bloodborne 血源詛咒","北村友香",2015,"VS8QGSzLVgM",0],
+["Promise (Reprise)","Silent Hill 2 沉默之丘2","山岡晃",2001,"ZwLvcaDMhU8",2124490],
+["Nascence","Journey 風之旅人","Austin Wintory",2012,"1fd5P98Apzg",638230],
+["God of War Ragnarök","God of War Ragnarök 戰神：諸神黃昏","Bear McCreary",2022,"V5Ar0dKnl6Y",2322010],
+["A Thief's End","Uncharted 4 秘境探險4","Henry Jackman",2016,"hyVfs0CnfPo",1659420],
+["Unbound","The Last of Us Part II 最後生還者 二部曲","Gustavo Santaolalla",2020,"NQGblOnCbXw",2531310],
+["Aloy's Theme","Horizon Zero Dawn 地平線：期待黎明","Joris de Man",2017,"obX7W9cLEKk",1151640],
+["Ghost of Yōtei 主題曲","Ghost of Yōtei 羊蹄山戰鬼","Toma Otowa",2025,"7wR7Jakf72E",0],
+["Main Title 主題曲","Fallout: New Vegas 異塵餘生：新維加斯","Inon Zur",2010,"QTw6EONlwZU",22380],
+["The Dawn Will Come","Dragon Age: Inquisition 闇龍紀元：異端審判","Trevor Morris",2014,"uz7wFQbdfaE",1222690],
+["Kaer Morhen 凱爾莫罕","The Witcher 3 巫師3：狂獵","Marcin Przybyłowicz",2015,"5GUiNoIm0E4",292030],
+["Rip & Tear","DOOM 毀滅戰士（2016）","Mick Gordon",2016,"zZMg9ryeWOw",379720],
+["Team Fortress 2","Team Fortress 2 絕地要塞2","Mike Morasky",2007,"le2VALy6aZQ",440],
+["Pull Up a Chair 主題曲","Hearthstone 爐石戰記","Peter McConnell",2014,"AKWgTaXgYYo",0],
+["Lost in the Misty Woods","Ori and the Blind Forest 聖靈之光","Gareth Coker",2015,"4be8ZeEoS-g",387290],
+["God of the Dead","Hades 黑帝斯","Darren Korb",2020,"cVukkhUI-xM",1145360],
+["In Circles","Transistor 電晶體","Darren Korb",2014,"cGMWL8cOeAU",237930],
+["Setting Sail, Coming Home","Bastion 堡壘","Darren Korb",2011,"g60bPpXEq9Q",107100],
+["Summer (Nature's Crescendo)","Stardew Valley 星露谷物語","ConcernedApe",2016,"WuJUuJN_da8",413150],
+["Inkwell Isle One","Cuphead 茶杯頭","Kristofer Maddigan",2017,"jvOY2RvuvGs",268910],
+["Scattered and Lost","Celeste 蔚藍","Lena Raine",2018,"0etenwnI1wo",504230],
+["Death by Glamour","Undertale","Toby Fox",2015,"qeDIZCc6Cyo",391540],
+["Spider Dance","Undertale","Toby Fox",2015,"5qZqqUgb1Rw",391540],
+["THE WORLD REVOLVING","Deltarune","Toby Fox",2018,"cfxTZ0aw6iY",1671210],
+["End Times","Outer Wilds 星際拓荒","Andrew Prahlow",2019,"t5vG4Be1Ci8",753640],
+["Into the Doldrums","Risk of Rain 2 雨中冒險2","Chris Christodoulou",2019,"McYWBsystGE",632360],
+["Whirling-In-Rags, 8 AM","Disco Elysium 極樂迪斯可","Sea Power",2019,"LeILSPhyExw",632470],
+["Balatro 主題曲","Balatro 小丑牌","LouisF",2024,"tRPrh5C8pdo",2379780],
+["Living Mice","Minecraft 當個創世神","C418",2011,"aQKGqzjno2g",0]
 ].map(([t,g,c,y,v,a],i)=>({i,t,g,c,y,v,img:a?S+a+'/library_600x900.jpg':'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg'}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
-let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),lastDel=null,toastTimer=0;
-try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true;if(Array.isArray(s.del))del=new Set(s.del.filter(v=>T.some(x=>x.v===v)))}catch(e){}
-const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle,del:[...del]}))}catch(e){}};
-const MAX=100;
-// 清單顯示前 100 首沒被刪除的歌；刪掉的歌由後面的候補補上
-const live=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i).slice(0,MAX);
+let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),fav=new Set(),favOnly=false,lastDel=null,toastTimer=0;
+try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true;if(Array.isArray(s.del))del=new Set(s.del.filter(v=>T.some(x=>x.v===v)));if(Array.isArray(s.fav))fav=new Set(s.fav.filter(v=>T.some(x=>x.v===v)));if(s.favOnly)favOnly=true}catch(e){}
+const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle,del:[...del],fav:[...fav],favOnly}))}catch(e){}};
+const MAX=150;
+// 清單顯示前 150 首沒被刪除的歌；刪掉的歌由後面的候補補上
+const base=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i).slice(0,MAX);
+// 目前播放範圍：全部，或只有最愛
+const live=()=>favOnly?base().filter(i=>fav.has(T[i].v)):base();
 function render(){const L=live();
-$('list').innerHTML=L.map((i,k)=>{const x=T[i];return `<li class="row"><button class="trk" data-i="${x.i}"><span class="n">${k+1}</span><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.g)} 封面"><span><div class="tt">${esc(x.t)}</div><div class="tg">${esc(x.g)}</div><div class="tc">${esc(x.c)} · ${x.y}</div></span></button><button class="del" data-d="${x.i}" aria-label="刪除 ${esc(x.t)}" title="從清單刪除">✕</button></li>`}).join('');
-$('h2').textContent='曲目（'+L.length+' 首）';$('empty').hidden=L.length>0;
+$('list').innerHTML=L.map((i,k)=>{const x=T[i];return `<li class="row"><button class="trk" data-i="${x.i}"><span class="n">${k+1}</span><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.g)} 封面"><span><div class="tt">${esc(x.t)}</div><div class="tg">${esc(x.g)}</div><div class="tc">${esc(x.c)} · ${x.y}</div></span></button><button class="fav${fav.has(x.v)?' on':''}" data-f="${x.i}" aria-pressed="${fav.has(x.v)}" aria-label="${fav.has(x.v)?'取消最愛':'加入最愛'} ${esc(x.t)}" title="最愛">${fav.has(x.v)?'♥':'♡'}</button><button class="del" data-d="${x.i}" aria-label="刪除 ${esc(x.t)}" title="從清單刪除">✕</button></li>`}).join('');
+const F=base().filter(i=>fav.has(T[i].v)).length;$('h2').textContent=(favOnly?'最愛':'曲目')+'（'+L.length+' 首）';$('tabFav').textContent='♥ 最愛（'+F+'）';$('tabAll').classList.toggle('on',!favOnly);$('tabFav').classList.toggle('on',favOnly);$('tabAll').setAttribute('aria-pressed',!favOnly);$('tabFav').setAttribute('aria-pressed',favOnly);
+$('empty').textContent=favOnly?'還沒有最愛的歌。在「全部」清單按歌曲旁的 ♡ 就能加入。':'全部歌曲都刪除了，按下方「全部還原」把歌找回來。';$('empty').hidden=L.length>0;
 const G=T.filter(x=>del.has(x.v));$('gone').hidden=!G.length;$('goneN').textContent='已刪除 '+G.length+' 首（點這裡看，可個別還原）';
 $('goneList').innerHTML=G.map(x=>`<li><button class="chip" data-r="${x.i}">↩ ${esc(x.t)} · ${esc(x.g)}</button></li>`).join('');
 if(shuffle)reshuffle();show()}
 function toast(t){$('toastT').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true},6000)}
 function remove(i){const x=T[i];del.add(x.v);lastDel=i;const wasCur=i===cur;
  if(wasCur){const L=live();if(!L.length){if(ready)player.stopVideo()}else{const n=L.find(k=>k>i);const nx=n===undefined?L[0]:n;if(playing)play(nx);else{cur=nx}}}
- save();render();toast('已刪除「'+x.t+'」')}
+ save();render();toast('已刪除「'+x.t+'」');$('undo').hidden=false}
 function restore(i){del.delete(T[i].v);save();render()}
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function show(){const x=T[cur];$('cover').src=x.img;$('cover').alt=x.g+' 封面';$('blur').style.backgroundImage=`url("${x.img}")`;$('title').textContent=x.t;$('game').textContent=x.g;const L=live(),p=L.indexOf(cur);$('meta').textContent=x.c+' · '+x.y+(p>=0?' · 第 '+(p+1)+' / '+L.length+' 首':'');document.title=x.t+' — 經典遊戲原聲';
 document.querySelectorAll('.trk').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));
 $('loop').textContent=mode==='one'?'🔂 單曲循環':mode==='all'?'🔁 全部循環':'➡ 播完停止';$('loop').classList.toggle('on',mode!=='off');$('shuf').classList.toggle('on',shuffle);
+const fv=fav.has(x.v);$('favNow').textContent=fv?'♥ 最愛':'♡ 最愛';$('favNow').classList.toggle('on',fv);$('favNow').setAttribute('aria-pressed',fv);$('favNow').setAttribute('aria-label',fv?'取消最愛':'加入最愛');
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.c,album:x.g,artwork:[{src:x.img,sizes:'600x900',type:'image/jpeg'}]})}catch(e){}}}
 function play(i){cur=i;show();save();if(ready){player.loadVideoById(T[cur].v)}}
-function step(d,auto){const L=shuffle?order.filter(i=>!del.has(T[i].v)):live();if(!L.length)return;
+function step(d,auto){const P=live();const L=shuffle?order.filter(i=>P.includes(i)):P;if(!L.length)return;
  let p=L.indexOf(cur);if(p<0){const n=L.find(k=>k>cur);p=(n===undefined?0:L.indexOf(n))-(d>0?1:0)}
- let n=p+d;if(n>=L.length||n<0){if(auto&&mode==='off')return;if(shuffle&&n>=L.length){reshuffle();play(order.filter(i=>!del.has(T[i].v))[0]);return}n=(n+L.length)%L.length}
+ let n=p+d;if(n>=L.length||n<0){if(auto&&mode==='off')return;if(shuffle&&n>=L.length){reshuffle();play(order.filter(i=>P.includes(i))[0]);return}n=(n+L.length)%L.length}
  play(L[n])}
 function reshuffle(){order=live();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}const p=order.indexOf(cur);if(p>0)[order[0],order[p]]=[order[p],order[0]]}
-if(!live().includes(cur)){const L=live();if(L.length)cur=L[0]}
+if(!live().includes(cur)){const L=live().length?live():base();if(L.length)cur=L[0]}
 render();
-$('list').addEventListener('click',e=>{const d=e.target.closest('.del');if(d){remove(+d.dataset.d);return}const b=e.target.closest('.trk');if(b)play(+b.dataset.i)});
+$('list').addEventListener('click',e=>{const f=e.target.closest('.fav');if(f){toggleFav(+f.dataset.f);return}const d=e.target.closest('.del');if(d){remove(+d.dataset.d);return}const b=e.target.closest('.trk');if(b)play(+b.dataset.i)});
+function toggleFav(i){const v=T[i].v;if(fav.has(v)){fav.delete(v);toast('已從最愛移除「'+T[i].t+'」')}else{fav.add(v);toast('已加入最愛「'+T[i].t+'」')}lastDel=null;$('undo').hidden=true;save();render()}
+function setFavOnly(on){favOnly=on;save();if(on&&!live().includes(cur)&&!playing){const L=live();if(L.length)cur=L[0]}render()}
+$('tabAll').addEventListener('click',()=>setFavOnly(false));$('tabFav').addEventListener('click',()=>setFavOnly(true));
+$('favNow').addEventListener('click',()=>toggleFav(cur));
 $('goneList').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)restore(+b.dataset.r)});
 $('restoreAll').addEventListener('click',e=>{e.preventDefault();del.clear();save();render()});
 $('undo').addEventListener('click',()=>{if(lastDel!==null){restore(lastDel);lastDel=null}$('toast').hidden=true});
