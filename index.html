@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>經典遊戲原聲 150 首</title>
-<meta name="description" content="150 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原），或把喜歡的歌加入最愛只聽最愛。">
+<title>經典遊戲原聲 156 首</title>
+<meta name="description" content="156 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原），或把喜歡的歌加入最愛只聽最愛。">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -74,7 +74,7 @@ footer a{color:var(--acc2)}
   <div class="in">
     <img class="cover" id="cover" alt="">
     <div>
-      <h1>經典遊戲原聲 150 首 · 官方音源</h1>
+      <h1>經典遊戲原聲 156 首 · 官方音源</h1>
       <div class="now" id="title">按播放開始</div>
       <p class="game" id="game"></p>
       <p class="meta" id="meta"></p>
@@ -257,6 +257,12 @@ const T=[
 ["In Circles","Transistor 電晶體","Darren Korb",2014,"cGMWL8cOeAU",237930],
 ["Setting Sail, Coming Home","Bastion 堡壘","Darren Korb",2011,"g60bPpXEq9Q",107100],
 ["Summer (Nature's Crescendo)","Stardew Valley 星露谷物語","ConcernedApe",2016,"WuJUuJN_da8",413150],
+["Everflow（主題曲）","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"DGjhIi_Pp98",2288340],
+["Song of Wings","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"CuYjY5o2en0",2288340],
+["Hortus Regis Alti","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"1F0OA4YZYrQ",2288340],
+["The Star-Bound Bird","Ace Combat 8 空戰奇兵8 希孚之翼","Ryo Watanabe",2026,"tAs8i7ebA5U",2288340],
+["Song of Wings -Rise Above-","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"I_meR37vVzE",2288340],
+["Frostwave","Ace Combat 8 空戰奇兵8 希孚之翼","Mitsuhiro Kitadani",2026,"GZaLanrvl6M",2288340],
 ["Inkwell Isle One","Cuphead 茶杯頭","Kristofer Maddigan",2017,"jvOY2RvuvGs",268910],
 ["Scattered and Lost","Celeste 蔚藍","Lena Raine",2018,"0etenwnI1wo",504230],
 ["Death by Glamour","Undertale","Toby Fox",2015,"qeDIZCc6Cyo",391540],
@@ -273,8 +279,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),fav=new Set(),favOnly=false,lastDel=null,toastTimer=0;
 try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true;if(Array.isArray(s.del))del=new Set(s.del.filter(v=>T.some(x=>x.v===v)));if(Array.isArray(s.fav))fav=new Set(s.fav.filter(v=>T.some(x=>x.v===v)));if(s.favOnly)favOnly=true}catch(e){}
 const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle,del:[...del],fav:[...fav],favOnly}))}catch(e){}};
-const MAX=150;
-// 清單顯示前 150 首沒被刪除的歌；刪掉的歌由後面的候補補上
+const MAX=156;
+// 清單顯示前 156 首沒被刪除的歌；刪掉的歌由後面的候補補上
 const base=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i).slice(0,MAX);
 // 目前播放範圍：全部，或只有最愛
 const live=()=>favOnly?base().filter(i=>fav.has(T[i].v)):base();
