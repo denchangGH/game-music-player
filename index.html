@@ -257,12 +257,12 @@ const T=[
 ["In Circles","Transistor 電晶體","Darren Korb",2014,"cGMWL8cOeAU",237930],
 ["Setting Sail, Coming Home","Bastion 堡壘","Darren Korb",2011,"g60bPpXEq9Q",107100],
 ["Summer (Nature's Crescendo)","Stardew Valley 星露谷物語","ConcernedApe",2016,"WuJUuJN_da8",413150],
-["Everflow（主題曲）","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"DGjhIi_Pp98",0],
-["Song of Wings","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"CuYjY5o2en0",0],
-["Hortus Regis Alti","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"1F0OA4YZYrQ",0],
-["The Star-Bound Bird","Ace Combat 8 空戰奇兵8 希孚之翼","Ryo Watanabe",2026,"tAs8i7ebA5U",0],
-["Song of Wings -Rise Above-","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"I_meR37vVzE",0],
-["Frostwave","Ace Combat 8 空戰奇兵8 希孚之翼","Mitsuhiro Kitadani",2026,"GZaLanrvl6M",0],
+["Everflow（主題曲）","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"DGjhIi_Pp98","https://i.ytimg.com/vi/DGjhIi_Pp98/maxresdefault.jpg"],
+["Song of Wings","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"CuYjY5o2en0","https://i.ytimg.com/vi/CuYjY5o2en0/maxresdefault.jpg"],
+["Hortus Regis Alti","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"1F0OA4YZYrQ","https://i.ytimg.com/vi/1F0OA4YZYrQ/maxresdefault.jpg"],
+["The Star-Bound Bird","Ace Combat 8 空戰奇兵8 希孚之翼","Ryo Watanabe",2026,"tAs8i7ebA5U","https://i.ytimg.com/vi/tAs8i7ebA5U/maxresdefault.jpg"],
+["Song of Wings -Rise Above-","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"I_meR37vVzE","https://i.ytimg.com/vi/I_meR37vVzE/maxresdefault.jpg"],
+["Frostwave","Ace Combat 8 空戰奇兵8 希孚之翼","Mitsuhiro Kitadani",2026,"GZaLanrvl6M","https://i.ytimg.com/vi/GZaLanrvl6M/maxresdefault.jpg"],
 ["Inkwell Isle One","Cuphead 茶杯頭","Kristofer Maddigan",2017,"jvOY2RvuvGs",268910],
 ["Scattered and Lost","Celeste 蔚藍","Lena Raine",2018,"0etenwnI1wo",504230],
 ["Death by Glamour","Undertale","Toby Fox",2015,"qeDIZCc6Cyo",391540],
@@ -273,7 +273,7 @@ const T=[
 ["Whirling-In-Rags, 8 AM","Disco Elysium 極樂迪斯可","Sea Power",2019,"LeILSPhyExw",632470],
 ["Balatro 主題曲","Balatro 小丑牌","LouisF",2024,"tRPrh5C8pdo",2379780],
 ["Living Mice","Minecraft 當個創世神","C418",2011,"aQKGqzjno2g",0]
-].map(([t,g,c,y,v,a],i)=>({i,t,g,c,y,v,img:a?S+a+'/library_600x900.jpg':'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg'}));
+].map(([t,g,c,y,v,a],i)=>({i,t,g,c,y,v,img:typeof a==='string'?a:a?S+a+'/library_600x900.jpg':'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg'}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),fav=new Set(),favOnly=false,lastDel=null,toastTimer=0;
