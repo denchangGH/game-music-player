@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>經典遊戲原聲 156 首</title>
-<meta name="description" content="156 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原），或把喜歡的歌加入最愛只聽最愛。">
+<title>經典遊戲原聲 176 首</title>
+<meta name="description" content="176 首公認經典的遊戲原聲，全部使用官方或版權方的 YouTube 音源，在同一頁播放，支援全部循環、單曲循環、隨機，也能刪除不想聽的歌（可還原），或把喜歡的歌加入最愛只聽最愛。">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -74,7 +74,7 @@ footer a{color:var(--acc2)}
   <div class="in">
     <img class="cover" id="cover" alt="">
     <div>
-      <h1>經典遊戲原聲 156 首 · 官方音源</h1>
+      <h1>經典遊戲原聲 176 首 · 官方音源</h1>
       <div class="now" id="title">按播放開始</div>
       <p class="game" id="game"></p>
       <p class="meta" id="meta"></p>
@@ -263,6 +263,26 @@ const T=[
 ["The Star-Bound Bird","Ace Combat 8 空戰奇兵8 希孚之翼","Ryo Watanabe",2026,"tAs8i7ebA5U","https://i.ytimg.com/vi/tAs8i7ebA5U/maxresdefault.jpg"],
 ["Song of Wings -Rise Above-","Ace Combat 8 空戰奇兵8 希孚之翼","小林啟樹",2026,"I_meR37vVzE","https://i.ytimg.com/vi/I_meR37vVzE/maxresdefault.jpg"],
 ["Frostwave","Ace Combat 8 空戰奇兵8 希孚之翼","Mitsuhiro Kitadani",2026,"GZaLanrvl6M","https://i.ytimg.com/vi/GZaLanrvl6M/maxresdefault.jpg"],
+["ZERO（2026 重製版）","Ace Combat Zero 空戰奇兵Zero 貝爾卡戰爭","小林啟樹、河野一時",2006,"m6jYsJlHXiY",0],
+["GLATISANT","Ace Combat Zero 空戰奇兵Zero 貝爾卡戰爭","中西哲一",2006,"jmm3_IoU8qQ",0],
+["THE ROUND TABLE 圓桌","Ace Combat Zero 空戰奇兵Zero 貝爾卡戰爭","中鶴潤一",2006,"q0l1NE0lHw0",0],
+["Razgriz（華沙愛樂版）","Ace Combat 5 空戰奇兵5","小林啟樹",2004,"J_s6lfRhtWM",0],
+["Blockade","Ace Combat 5 空戰奇兵5","小林啟樹",2004,"EWf6ZE5zGyg",0],
+["The Liberation of Gracemeria 解放葛雷斯梅利亞","Ace Combat 6 空戰奇兵6","小林啟樹",2007,"Af53mDmRx5o",0],
+["Invasion of Gracemeria 葛雷斯梅利亞淪陷","Ace Combat 6 空戰奇兵6","小林啟樹",2007,"FZkU191AJCE",0],
+["Archange","Ace Combat 7 空戰奇兵7","小林啟樹",2019,"wdMCwZoKD1g",502500],
+["Lighthouse 燈塔","Ace Combat 7 空戰奇兵7","小林啟樹",2019,"lfYx3zUoCuA",502500],
+["Sol Squadron","Ace Combat 7 空戰奇兵7","小林啟樹",2019,"-ks87K09DOM",502500],
+["Battle for Farbanti 法班提攻防戰","Ace Combat 7 空戰奇兵7","小林啟樹",2019,"cuS-mzZCKuM",502500],
+["Dark Blue","Ace Combat 7 空戰奇兵7","小林啟樹",2019,"sOzJsKy-XO4",502500],
+["Magic Spear I","Ace Combat 7 空戰奇兵7","渡邊亮",2019,"QIIIHmEAdEI",502500],
+["Pipeline Destruction","Ace Combat 7 空戰奇兵7","中鶴潤一",2019,"O0WIrEu3vQM",502500],
+["Anchorhead Raid","Ace Combat 7 空戰奇兵7（DLC）","山內祐介",2019,"onv6lavhkyA",502500],
+["Enchanter I","Ace Combat 7 空戰奇兵7（DLC）","北谷光浩",2019,"dbMFLFiW59k",502500],
+["Mayday","Ace Combat: Assault Horizon 空戰奇兵：突擊地平線","大久保博",2011,"pt7WNjYxRtA",0],
+["Blue Skies（INFINITY Remix）","Ace Combat Infinity 空戰奇兵 無限","演唱 Stephanie Cooke、大久保博",2014,"pBfLeIgs_FM",0],
+["Kings","Project Wingman 計畫僚機","Jose Pavli",2020,"bh85GHBe6xY",895870],
+["Steel Haze (Rusted Pride)","Armored Core VI 機戰傭兵VI 境界天火","星野康太",2023,"FkGcXc4XeIA",1888160],
 ["Inkwell Isle One","Cuphead 茶杯頭","Kristofer Maddigan",2017,"jvOY2RvuvGs",268910],
 ["Scattered and Lost","Celeste 蔚藍","Lena Raine",2018,"0etenwnI1wo",504230],
 ["Death by Glamour","Undertale","Toby Fox",2015,"qeDIZCc6Cyo",391540],
@@ -279,8 +299,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 let cur=0,mode='all',shuffle=false,player=null,ready=false,playing=false,order=[],del=new Set(),fav=new Set(),favOnly=false,lastDel=null,toastTimer=0;
 try{const s=JSON.parse(localStorage.getItem('vgm20')||'{}');if(s.cur>=0&&s.cur<T.length)cur=s.cur;if(s.mode)mode=s.mode;if(s.shuffle)shuffle=true;if(Array.isArray(s.del))del=new Set(s.del.filter(v=>T.some(x=>x.v===v)));if(Array.isArray(s.fav))fav=new Set(s.fav.filter(v=>T.some(x=>x.v===v)));if(s.favOnly)favOnly=true}catch(e){}
 const save=()=>{try{localStorage.setItem('vgm20',JSON.stringify({cur,mode,shuffle,del:[...del],fav:[...fav],favOnly}))}catch(e){}};
-const MAX=156;
-// 清單顯示前 156 首沒被刪除的歌；刪掉的歌由後面的候補補上
+const MAX=176;
+// 清單顯示前 176 首沒被刪除的歌；刪掉的歌由後面的候補補上
 const base=()=>T.filter(x=>!del.has(x.v)).map(x=>x.i).slice(0,MAX);
 // 目前播放範圍：全部，或只有最愛
 const live=()=>favOnly?base().filter(i=>fav.has(T[i].v)):base();
